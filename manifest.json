@@ -1,0 +1,23 @@
+{
+  "name": "CampusConnect — Smart College Events & Announcements",
+  "short_name": "CampusConnect",
+  "description": "Single platform connecting students, faculty, and administrators.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070b18",
+  "theme_color": "#6366f1",
+  "shortcuts": [
+    {
+      "name": "Browse Events",
+      "url": "./events.html"
+    },
+    {
+      "name": "Announcements",
+      "url": "./announcements.html"
+    },
+    {
+      "name": "Student Dashboard",
+      "url": "./student-dashboard.html"
+    }
+  ]
+}
