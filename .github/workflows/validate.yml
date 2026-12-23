@@ -1,0 +1,26 @@
+name: Validate Frontend
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check store.js
+          node --check dashboard.js
+      - name: Verify core HTML pages exist
+        run: |
+          for f in index.html login.html register.html events.html announcements.html student-dashboard.html faculty-dashboard.html admin-dashboard.html; do
+            test -f "$f" || { echo "Missing $f"; exit 1; }
+          done
