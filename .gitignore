@@ -1,0 +1,25 @@
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor configs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.iml
+
+# Node / Frontend tools
+node_modules/
+npm-debug.log*
+.env
+.env.local
+
+# Future Java / Spring Boot backend
+target/
+build/
+*.class
+*.jar
+*.war
+logs/
+*.log
