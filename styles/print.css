@@ -1,0 +1,31 @@
+/* CampusConnect — Print Stylesheet for Passes & Notices */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .bg-stage,
+  .site-header,
+  .site-footer,
+  .dash-sidebar,
+  .dash-topbar,
+  .presenter-dock,
+  .section-dots,
+  .toast-container,
+  .confetti-canvas {
+    display: none !important;
+  }
+
+  .ticket-pass {
+    color: #0f172a !important;
+    background: #ffffff !important;
+    border: 2px solid #334155 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .ticket-pass::after {
+    display: none !important;
+  }
+}
