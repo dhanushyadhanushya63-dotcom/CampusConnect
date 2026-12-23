@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusConnect — Smart College Event Management &amp; Announcement System</title>
+  <meta name="description" content="Interactive client presentation and animated frontend prototype for CampusConnect — Smart College Event Management & Announcement System." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Confetti Overlay Canvas -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Background Aurora Orbs & Particle Mesh -->
+  <div class="bg-stage" aria-hidden="true">
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="CampusConnect Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#ccGrad)" />
+            <circle cx="18" cy="18" r="7" stroke="white" stroke-width="2" />
+            <circle cx="18" cy="7.5" r="2.4" fill="#67E8F9" />
+            <circle cx="27" cy="23.5" r="2.4" fill="#FDE047" />
+            <circle cx="9" cy="23.5" r="2.4" fill="#FDA4AF" />
+            <path d="M18 11V14.5M23.5 21.2L21 19.7M12.5 21.2L15 19.7" stroke="white" stroke-width="1.6" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="ccGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366F1" />
+                <stop offset="0.5" stop-color="#8B5CF6" />
+                <stop offset="1" stop-color="#06B6D4" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Campus<span>Connect</span></strong>
+          <small>Client Showcase</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#overview">Overview</a>
+        <a href="#roles">Roles</a>
+        <a href="events.html">Events</a>
+        <a href="announcements.html">Notices</a>
+        <a href="student-dashboard.html">Dashboards</a>
+        <a href="#tech">Tech Stack</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" title="Switch Light / Dark Theme" aria-label="Switch Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button class="btn btn-glass btn-sm" id="presenterToggleBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <path d="M8 21h8M12 17v4M10 9l4 2.5L10 14V9z" />
+          </svg>
+          <span>Present Mode</span>
+        </button>
+
+        <a href="login.html" class="btn btn-glass btn-sm" id="headerLoginLink">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm magnetic">Register</a>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open Navigation Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#overview">01 Overview</a>
+      <a href="#roles">02 User Roles</a>
+      <a href="events.html">Events Page</a>
+      <a href="announcements.html">Announcements Page</a>
+      <a href="student-dashboard.html">Student Dashboard</a>
+      <a href="faculty-dashboard.html">Faculty Dashboard</a>
+      <a href="admin-dashboard.html">Admin Dashboard</a>
+      <div class="mobile-nav-actions">
+        <a href="login.html" class="btn btn-glass btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Vertical Section Dot Navigator -->
+  <aside class="section-dots" aria-label="Section Quick Jump">
+    <a href="#hero" data-dot="hero" class="active" title="Intro"><span>Intro</span></a>
+    <a href="#overview" data-dot="overview" title="01 Project Overview"><span>Overview</span></a>
+    <a href="#roles" data-dot="roles" title="02 User Roles"><span>Roles</span></a>
+    <a href="#demo" data-dot="demo" title="Interactive Live Demo"><span>Live Demo</span></a>
+    <a href="#features" data-dot="features" title="03 Key Features"><span>Features</span></a>
+    <a href="#tech" data-dot="tech" title="04 Tech Stack &amp; Workflow"><span>Tech Stack</span></a>
+    <a href="#outcome" data-dot="outcome" title="05 Expected Outcome"><span>Outcome</span></a>
+    <a href="#thanks" data-dot="thanks" title="Thank You"><span>Wrap-Up</span></a>
+  </aside>
+
+  <main>
+    <!-- =========================================================
+         HERO SECTION (Slide 01 / 06)
+    ========================================================== -->
+    <section id="hero" class="hero section" data-slide="1" data-title="CampusConnect Introduction">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow-pill reveal-up">
+            <span class="pulse-dot"></span>
+            <span>PROJECT PRESENTATION &nbsp;•&nbsp; <strong id="typingTag">SMART CAMPUS PLATFORM</strong></span>
+          </div>
+
+          <h1 class="hero-title reveal-up delay-1">
+            <span class="gradient-text">CampusConnect</span>
+            <span class="hero-subtitle-line">Smart College Event Management &amp; Announcement System</span>
+          </h1>
+
+          <p class="hero-desc reveal-up delay-2">
+            A single, animated web platform that connects <strong>students</strong>, <strong>faculty</strong>, and <strong>administrators</strong> — making event discovery, online registration, and college announcements effortless.
+          </p>
+
+          <div class="hero-cta-row reveal-up delay-3">
+            <a href="#demo" class="btn btn-primary btn-lg magnetic ripple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+              <span>Launch Live Demo</span>
+            </a>
+            <button type="button" class="btn btn-glass btn-lg ripple" id="heroPresentBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+              <span>Start Guided Pitch</span>
+            </button>
+          </div>
+
+          <div class="hero-mini-highlights reveal-up delay-4">
+            <a href="login.html" class="mini-chip">
+              <span class="chip-dot indigo"></span>
+              <span>Login Page →</span>
+            </a>
+            <a href="register.html" class="mini-chip">
+              <span class="chip-dot cyan"></span>
+              <span>Register Page →</span>
+            </a>
+            <a href="student-dashboard.html" class="mini-chip">
+              <span class="chip-dot emerald"></span>
+              <span>Student Dashboard →</span>
+            </a>
+            <a href="faculty-dashboard.html" class="mini-chip">
+              <span class="chip-dot indigo"></span>
+              <span>Faculty Dashboard →</span>
+            </a>
+            <a href="admin-dashboard.html" class="mini-chip">
+              <span class="chip-dot cyan"></span>
+              <span>Admin Dashboard →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Animated 3D Floating Hero Showcase -->
+        <div class="hero-visual reveal-scale delay-2" id="heroVisual">
+          <div class="hero-stage-ring ring-outer"></div>
+          <div class="hero-stage-ring ring-inner"></div>
+
+          <!-- Primary Floating Card -->
+          <div class="mock-card mock-main float-slow" data-depth="20">
+            <div class="mock-header">
+              <div class="mock-dots"><i></i><i></i><i></i></div>
+              <span class="mock-badge live"><span class="pulse-dot sm"></span> LIVE CAMPUS FEED</span>
+            </div>
+            <div class="mock-event-banner">
+              <span class="event-cat">TECH FEST</span>
+              <span class="event-date">JAN 18</span>
+            </div>
+            <h3>AI &amp; Full-Stack Hackathon 2027</h3>
+            <p class="mock-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Main Auditorium • 09:30 AM
+            </p>
+            <div class="mock-progress-wrap">
+              <div class="mock-progress-label">
+                <span>Seats Filled</span>
+                <strong>84 / 100</strong>
+              </div>
+              <div class="mock-progress-bar">
+                <div class="mock-progress-fill animated-fill"></div>
+              </div>
+            </div>
+            <div class="mock-footer">
+              <div class="avatar-stack">
+                <span class="av av-1">A</span>
+                <span class="av av-2">K</span>
+                <span class="av av-3">P</span>
+                <span class="av av-more">+81</span>
+              </div>
+              <span class="mock-cta-pill">Register Now →</span>
+            </div>
+          </div>
+
+          <!-- Floating Announcement Notification Pill -->
+          <div class="mock-card mock-toast float-medium" data-depth="34">
+            <div class="mock-icon-box coral">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+            </div>
+            <div>
+              <strong>New Announcement</strong>
+              <p>Exam timetable updated by Admin</p>
+            </div>
+            <span class="new-badge">NEW</span>
+          </div>
+
+          <!-- Floating Role Connection Card -->
+          <div class="mock-card mock-roles float-reverse" data-depth="28">
+            <div class="role-orbit-row">
+              <span class="role-pill-mini student">Student</span>
+              <span class="role-line-anim"></span>
+              <span class="role-pill-mini faculty">Faculty</span>
+              <span class="role-line-anim"></span>
+              <span class="role-pill-mini admin">Admin</span>
+            </div>
+            <small>1 Unified Platform • 3 Role Dashboards</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Stats Strip -->
+      <div class="container">
+        <div class="stats-strip reveal-up delay-3">
+          <div class="stat-item">
+            <span class="stat-number" data-count="1250" data-suffix="+">0</span>
+            <span class="stat-label">Active Students Connected</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="48" data-suffix="+">0</span>
+            <span class="stat-label">Annual Campus Events</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="3" data-suffix="">0</span>
+            <span class="stat-label">Role-Based Dashboards</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="96" data-suffix="%">0</span>
+            <span class="stat-label">Faster Registration Flow</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 01: PROJECT OVERVIEW (Slide 02 / 06)
+    ========================================================== -->
+    <section id="overview" class="section" data-slide="2" data-title="01 | Project Overview">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="slide-meta">
+            <span class="section-num">01</span>
+            <span class="meta-sep">|</span>
+            <span class="meta-label">Project Overview</span>
+            <span class="slide-count">02 / 06</span>
+          </div>
+          <h2>What CampusConnect does &amp; why it matters.</h2>
+          <p>Moving away from scattered WhatsApp messages, paper notices, and manual sign-up sheets into one clean digital hub.</p>
+        </div>
+
+        <!-- Project Idea Highlight Banner -->
+        <div class="idea-card spotlight-card reveal-up">
+          <div class="idea-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.74V17h8v-2.26A7 7 0 0 0 12 2z" />
+            </svg>
+          </div>
+          <div class="idea-body">
+            <span class="tag-pill indigo">PROJECT IDEA</span>
+            <h3>One Central Smart Platform for the Whole College</h3>
+            <p>
+              <strong>CampusConnect</strong> is a web application where <strong>students</strong> can explore college events, register online, and read important announcements. <strong>Faculty</strong> and <strong>administrators</strong> can publish and manage information seamlessly from one place.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Problem vs Solution Switcher -->
+        <div class="compare-controls reveal-up">
+          <div class="segmented-control" role="tablist" aria-label="Compare Problem and Solution">
+            <span class="seg-thumb" id="compareThumb"></span>
+            <button type="button" class="seg-btn active" data-compare="both">Side-by-Side View</button>
+            <button type="button" class="seg-btn" data-compare="problem">Only Problem</button>
+            <button type="button" class="seg-btn" data-compare="solution">Only Solution</button>
+          </div>
+        </div>
+
+        <div class="compare-grid reveal-up" id="compareGrid" data-mode="both">
+          <!-- Problem Card -->
+          <article class="compare-card problem-card tilt-card">
+            <div class="compare-card-head">
+              <div class="icon-badge coral">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+              <div>
+                <span class="tag-pill coral">PROBLEM STATEMENT</span>
+                <h3>Before CampusConnect</h3>
+              </div>
+            </div>
+            <p class="compare-summary">
+              Event details and college notices may be shared across different channels. Students can miss updates, while event registration and management can take extra time.
+            </p>
+            <ul class="animated-list problem-list">
+              <li>
+                <span class="li-icon">✕</span>
+                <div><strong>Scattered Channels</strong> — Notices buried inside WhatsApp groups, emails, and bulletin boards.</div>
+              </li>
+              <li>
+                <span class="li-icon">✕</span>
+                <div><strong>Missed Updates</strong> — Students miss registration deadlines or venue changes.</div>
+              </li>
+              <li>
+                <span class="li-icon">✕</span>
+                <div><strong>Manual Coordination</strong> — Paper sheets and spreadsheets slow down event organisers.</div>
+              </li>
+              <li>
+                <span class="li-icon">✕</span>
+                <div><strong>No Central Tracking</strong> — Difficult to see who registered or which notice is official.</div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Animated VS / Arrow Connector -->
+          <div class="compare-bridge" aria-hidden="true">
+            <div class="bridge-line"></div>
+            <div class="bridge-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </div>
+            <div class="bridge-line"></div>
+          </div>
+
+          <!-- Solution Card -->
+          <article class="compare-card solution-card tilt-card">
+            <div class="compare-card-head">
+              <div class="icon-badge emerald">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </div>
+              <div>
+                <span class="tag-pill emerald">PROPOSED SOLUTION</span>
+                <h3>With CampusConnect</h3>
+              </div>
+            </div>
+            <p class="compare-summary">
+              Provide one central, easy-to-use platform for event information, online registration, and announcements. Role-based access helps each user see the features relevant to them.
+            </p>
+            <ul class="animated-list solution-list">
+              <li>
+                <span class="li-icon">✓</span>
+                <div><strong>Single Source of Truth</strong> — All events, times, venues, and notices in one dashboard.</div>
+              </li>
+              <li>
+                <span class="li-icon">✓</span>
+                <div><strong>Instant Online Registration</strong> — Students register in one click and receive a digital pass.</div>
+              </li>
+              <li>
+                <span class="li-icon">✓</span>
+                <div><strong>Role-Based Access</strong> — Tailored tools for Students, Faculty, and Administrators.</div>
+              </li>
+              <li>
+                <span class="li-icon">✓</span>
+                <div><strong>Zero Confusion</strong> — Priority badges highlight urgent announcements right at the top.</div>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 02: OBJECTIVES & USER ROLES (Slide 03 / 06)
+    ========================================================== -->
+    <section id="roles" class="section" data-slide="3" data-title="02 | Objectives & User Roles">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="slide-meta">
+            <span class="section-num">02</span>
+            <span class="meta-sep">|</span>
+            <span class="meta-label">Objectives &amp; User Roles</span>
+            <span class="slide-count">03 / 06</span>
+          </div>
+          <h2>A clear and simple system for the entire college.</h2>
+          <p>Click any role below to preview its workflow and jump straight into that live interactive dashboard.</p>
+        </div>
+
+        <div class="roles-grid">
+          <!-- Students Role Card -->
+          <article class="role-card role-student tilt-card spotlight-card reveal-up delay-1">
+            <div class="role-card-glow"></div>
+            <div class="role-top">
+              <div class="role-avatar cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/>
+                </svg>
+              </div>
+              <span class="tag-pill cyan">PRIMARY USER</span>
+            </div>
+            <h3>Students</h3>
+            <p class="role-tagline">Discover campus life without missing a single opportunity.</p>
+            <ul class="role-tasks">
+              <li><span class="check-dot cyan"></span>Create an account and log in</li>
+              <li><span class="check-dot cyan"></span>Browse upcoming events</li>
+              <li><span class="check-dot cyan"></span>Register for events</li>
+              <li><span class="check-dot cyan"></span>Read college announcements</li>
+            </ul>
+            <a href="student-dashboard.html" class="btn btn-role cyan">
+              <span>Open Student Dashboard</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </article>
+
+          <!-- Faculty Role Card -->
+          <article class="role-card role-faculty tilt-card spotlight-card reveal-up delay-2">
+            <div class="role-card-glow"></div>
+            <div class="role-top">
+              <div class="role-avatar violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <path d="M8 21h8M12 17v4"/>
+                  <path d="M7 9h6M7 13h10"/>
+                </svg>
+              </div>
+              <span class="tag-pill violet">EVENT COORDINATOR</span>
+            </div>
+            <h3>Faculty</h3>
+            <p class="role-tagline">Create, update, and track event participation in seconds.</p>
+            <ul class="role-tasks">
+              <li><span class="check-dot violet"></span>Add and update events</li>
+              <li><span class="check-dot violet"></span>View event registrations</li>
+              <li><span class="check-dot violet"></span>Share event information</li>
+              <li><span class="check-dot violet"></span>Manage event details</li>
+            </ul>
+            <a href="faculty-dashboard.html" class="btn btn-role violet">
+              <span>Open Faculty Dashboard</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </article>
+
+          <!-- Administrator Role Card -->
+          <article class="role-card role-admin tilt-card spotlight-card reveal-up delay-3">
+            <div class="role-card-glow"></div>
+            <div class="role-top">
+              <div class="role-avatar amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </div>
+              <span class="tag-pill amber">SYSTEM CONTROL</span>
+            </div>
+            <h3>Administrator</h3>
+            <p class="role-tagline">Keep the platform secure, organised, and up-to-date.</p>
+            <ul class="role-tasks">
+              <li><span class="check-dot amber"></span>Manage user accounts</li>
+              <li><span class="check-dot amber"></span>Manage events</li>
+              <li><span class="check-dot amber"></span>Publish announcements</li>
+              <li><span class="check-dot amber"></span>Monitor platform activity</li>
+            </ul>
+            <a href="admin-dashboard.html" class="btn btn-role amber">
+              <span>Open Admin Dashboard</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LIVE INTERACTIVE PROTOTYPE (SHOWSTOPPER FOR CLIENT)
+    ========================================================== -->
+    <section id="demo" class="section demo-section" data-slide="4" data-title="Live Interactive Prototype">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="slide-meta">
+            <span class="section-num live-pill-num">LIVE</span>
+            <span class="meta-sep">|</span>
+            <span class="meta-label">Interactive Frontend Prototype</span>
+            <span class="slide-count">TRY IT NOW</span>
+          </div>
+          <h2>Don’t just imagine it — click through CampusConnect live.</h2>
+          <p>Switch between <strong>Student</strong>, <strong>Faculty</strong>, and <strong>Admin</strong> views below. Registering for an event, creating an event, or publishing a notice updates all views immediately!</p>
+        </div>
+
+        <!-- Prototype App Shell -->
+        <div class="app-shell reveal-up">
+          <!-- Mock Browser Window Top Bar -->
+          <div class="app-shell-topbar">
+            <div class="win-dots" aria-hidden="true">
+              <i class="red"></i><i class="yellow"></i><i class="green"></i>
+            </div>
+            <div class="mock-url-bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span id="mockUrlText">campusconnect.edu/dashboard/student</span>
+            </div>
+            <button type="button" class="reset-demo-btn" id="resetDemoBtn" title="Reset sample events &amp; notices">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>Reset Demo</span>
+            </button>
+          </div>
+
+          <!-- Role Switcher Header inside Prototype -->
+          <div class="app-shell-nav">
+            <div class="role-tabs" role="tablist" aria-label="Dashboard Role Switcher">
+              <span class="role-tab-slider" id="roleTabSlider"></span>
+              <button type="button" class="role-tab active" data-role="student" role="tab" aria-selected="true">
+                <span class="tab-emoji">🎓</span> Student View
+              </button>
+              <button type="button" class="role-tab" data-role="faculty" role="tab" aria-selected="false">
+                <span class="tab-emoji">🧑‍🏫</span> Faculty View
+              </button>
+              <button type="button" class="role-tab" data-role="admin" role="tab" aria-selected="false">
+                <span class="tab-emoji">🛡️</span> Admin View
+              </button>
+            </div>
+
+            <div class="active-session-pill" id="activeSessionPill">
+              <span class="session-avatar" id="sessionAvatar">DK</span>
+              <div class="session-info">
+                <strong id="sessionName">Dhanush Kumar</strong>
+                <small id="sessionSub">B.Tech CSE • Semester 6</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prototype Body Views -->
+          <div class="app-shell-body">
+
+            <!-- ================= STUDENT VIEW ================= -->
+            <div class="role-panel active" id="panel-student">
+              <div class="panel-grid student-grid">
+                <!-- Events Column -->
+                <div class="panel-main">
+                  <div class="panel-toolbar">
+                    <div>
+                      <h3>Upcoming Campus Events</h3>
+                      <p class="panel-sub" id="studentEventSummary">Showing all available events for registration.</p>
+                    </div>
+                    <div class="search-box">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                      <input type="text" id="eventSearchInput" placeholder="Search events, venues..." aria-label="Search events" />
+                    </div>
+                  </div>
+
+                  <div class="filter-pills" id="categoryFilterPills">
+                    <button type="button" class="filter-pill active" data-category="All">All</button>
+                    <button type="button" class="filter-pill" data-category="Tech">Tech</button>
+                    <button type="button" class="filter-pill" data-category="Cultural">Cultural</button>
+                    <button type="button" class="filter-pill" data-category="Workshop">Workshop</button>
+                    <button type="button" class="filter-pill" data-category="Sports">Sports</button>
+                    <button type="button" class="filter-pill" data-category="Registered">My Registrations</button>
+                  </div>
+
+                  <div class="events-card-grid" id="studentEventsGrid">
+                    <!-- Rendered dynamically by app.js -->
+                  </div>
+                </div>
+
+                <!-- Announcements Sidebar -->
+                <aside class="panel-side">
+                  <div class="side-head">
+                    <div>
+                      <h3>
+                        Announcements
+                        <span class="badge-counter" id="unreadBadge">0</span>
+                      </h3>
+                      <small>Official notices from Admin &amp; Faculty</small>
+                    </div>
+                    <button type="button" class="text-action-btn" id="markAllReadBtn">Mark read</button>
+                  </div>
+                  <div class="announcements-feed" id="studentAnnouncementsFeed">
+                    <!-- Rendered dynamically by app.js -->
+                  </div>
+                </aside>
+              </div>
+            </div>
+
+            <!-- ================= FACULTY VIEW ================= -->
+            <div class="role-panel" id="panel-faculty">
+              <div class="mini-kpi-row">
+                <div class="mini-kpi">
+                  <span class="kpi-label">Active Events</span>
+                  <strong class="kpi-val" id="facTotalEvents">0</strong>
+                  <span class="kpi-trend up">Live on Student Feed</span>
+                </div>
+                <div class="mini-kpi">
+                  <span class="kpi-label">Total Registrations</span>
+                  <strong class="kpi-val" id="facTotalRegs">0</strong>
+                  <span class="kpi-trend up">Real-time sync</span>
+                </div>
+                <div class="mini-kpi">
+                  <span class="kpi-label">Average Fill Rate</span>
+                  <strong class="kpi-val" id="facFillRate">0%</strong>
+                  <span class="kpi-trend cyan">Healthy turnout</span>
+                </div>
+              </div>
+
+              <div class="panel-grid faculty-grid">
+                <!-- Create Event Form -->
+                <div class="panel-card form-card">
+                  <div class="card-head-inline">
+                    <h3>+ Create New Event</h3>
+                    <span class="tag-pill violet">LIVE SYNC</span>
+                  </div>
+                  <p class="panel-sub">Add an event here and switch to <strong>Student View</strong> to see it appear instantly!</p>
+
+                  <form id="createEventForm" class="clean-form">
+                    <div class="form-group">
+                      <label for="evtTitle">Event Title</label>
+                      <input type="text" id="evtTitle" required placeholder="e.g. Cloud & DevOps Bootcamp" />
+                    </div>
+                    <div class="form-row-2">
+                      <div class="form-group">
+                        <label for="evtCategory">Category</label>
+                        <select id="evtCategory">
+                          <option value="Tech">Tech</option>
+                          <option value="Workshop">Workshop</option>
+                          <option value="Cultural">Cultural</option>
+                          <option value="Sports">Sports</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label for="evtCapacity">Max Seats</label>
+                        <input type="number" id="evtCapacity" min="10" max="500" value="80" required />
+                      </div>
+                    </div>
+                    <div class="form-row-2">
+                      <div class="form-group">
+                        <label for="evtDate">Date</label>
+                        <input type="date" id="evtDate" required />
+                      </div>
+                      <div class="form-group">
+                        <label for="evtTime">Time</label>
+                        <input type="text" id="evtTime" value="10:00 AM" required placeholder="10:00 AM" />
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label for="evtVenue">Venue</label>
+                      <input type="text" id="evtVenue" required placeholder="e.g. Seminar Hall B" />
+                    </div>
+                    <div class="form-group">
+                      <label for="evtDesc">Short Description</label>
+                      <textarea id="evtDesc" rows="2" required placeholder="Hands-on session covering key concepts and live Q&A..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block ripple">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                      <span>Publish Event to Campus</span>
+                    </button>
+                  </form>
+                </div>
+
+                <!-- Event Management Table -->
+                <div class="panel-card">
+                  <div class="card-head-inline">
+                    <h3>Manage Events &amp; Registrations</h3>
+                    <span class="tag-pill emerald">ORGANISER TOOLS</span>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Event</th>
+                          <th>Schedule</th>
+                          <th>Seats</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="facultyEventsTable">
+                        <!-- Rendered dynamically -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================= ADMIN VIEW ================= -->
+            <div class="role-panel" id="panel-admin">
+              <div class="mini-kpi-row">
+                <div class="mini-kpi">
+                  <span class="kpi-label">Registered Accounts</span>
+                  <strong class="kpi-val" id="adminTotalUsers">0</strong>
+                  <span class="kpi-trend up">Students &amp; Faculty</span>
+                </div>
+                <div class="mini-kpi">
+                  <span class="kpi-label">Published Notices</span>
+                  <strong class="kpi-val" id="adminTotalNotices">0</strong>
+                  <span class="kpi-trend cyan">Broadcast ready</span>
+                </div>
+                <div class="mini-kpi">
+                  <span class="kpi-label">Live Events</span>
+                  <strong class="kpi-val" id="adminTotalEvents">0</strong>
+                  <span class="kpi-trend up">Monitored</span>
+                </div>
+                <div class="mini-kpi">
+                  <span class="kpi-label">System Status</span>
+                  <strong class="kpi-val text-emerald">99.9%</strong>
+                  <span class="kpi-trend up">All modules online</span>
+                </div>
+              </div>
+
+              <div class="panel-grid admin-grid">
+                <!-- Publish Announcement Form -->
+                <div class="panel-card form-card">
+                  <div class="card-head-inline">
+                    <h3>📢 Publish Announcement</h3>
+                    <span class="tag-pill coral">INSTANT PUSH</span>
+                  </div>
+                  <p class="panel-sub">Notices published here appear instantly in the <strong>Student Feed</strong>.</p>
+                  <form id="publishNoticeForm" class="clean-form">
+                    <div class="form-group">
+                      <label for="noticeTitle">Notice Title</label>
+                      <input type="text" id="noticeTitle" required placeholder="e.g. Semester Project Review Schedule" />
+                    </div>
+                    <div class="form-row-2">
+                      <div class="form-group">
+                        <label for="noticePriority">Priority</label>
+                        <select id="noticePriority">
+                          <option value="URGENT">Urgent</option>
+                          <option value="EVENT">Event</option>
+                          <option value="GENERAL">General</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label for="noticeAudience">Audience</label>
+                        <select id="noticeAudience">
+                          <option value="All Users">All Users</option>
+                          <option value="Students">Students Only</option>
+                          <option value="Faculty">Faculty Only</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label for="noticeBody">Message</label>
+                      <textarea id="noticeBody" rows="3" required placeholder="Share clear details, deadlines, or instructions..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block ripple">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                      <span>Broadcast Announcement</span>
+                    </button>
+                  </form>
+                </div>
+
+                <!-- Right Column: Chart + User Management -->
+                <div class="admin-right-stack">
+                  <div class="panel-card">
+                    <div class="card-head-inline">
+                      <h3>Platform Activity Overview</h3>
+                      <span class="tag-pill cyan">REGISTRATIONS BY CATEGORY</span>
+                    </div>
+                    <div class="bar-chart" id="adminCategoryChart">
+                      <!-- Rendered dynamically -->
+                    </div>
+                  </div>
+
+                  <div class="panel-card">
+                    <div class="card-head-inline">
+                      <h3>User Account Management</h3>
+                      <span class="tag-pill amber">CLICK STATUS TO TOGGLE</span>
+                    </div>
+                    <div class="user-list" id="adminUsersList">
+                      <!-- Rendered dynamically -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 03: KEY FEATURES & MODULES (Slide 04 / 06)
+    ========================================================== -->
+    <section id="features" class="section" data-slide="5" data-title="03 | Key Features & Modules">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="slide-meta">
+            <span class="section-num">03</span>
+            <span class="meta-sep">|</span>
+            <span class="meta-label">Key Features &amp; Modules</span>
+            <span class="slide-count">04 / 06</span>
+          </div>
+          <h2>Six core modules planned for Version 1.0.</h2>
+          <p>Hover for 3D spotlight depth, or click any card to preview a crisp client explanation tip.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card tilt-card spotlight-card reveal-up delay-1" data-feature="auth">
+            <div class="feature-num">01</div>
+            <div class="feature-icon indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Login &amp; Registration</h3>
+            <p>Secure sign-up and login for different user roles with role-based session routing.</p>
+            <span class="feature-link">Explain module →</span>
+          </article>
+
+          <article class="feature-card tilt-card spotlight-card reveal-up delay-2" data-feature="events">
+            <div class="feature-num">02</div>
+            <div class="feature-icon violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+            </div>
+            <h3>Event Management</h3>
+            <p>Create, edit, view, and manage college events cleanly from faculty and admin dashboards.</p>
+            <span class="feature-link">Explain module →</span>
+          </article>
+
+          <article class="feature-card tilt-card spotlight-card reveal-up delay-3" data-feature="register">
+            <div class="feature-num">03</div>
+            <div class="feature-icon emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            </div>
+            <h3>Online Registration</h3>
+            <p>Students can register for available events online in one click with live seat tracking.</p>
+            <span class="feature-link">Explain module →</span>
+          </article>
+
+          <article class="feature-card tilt-card spotlight-card reveal-up delay-1" data-feature="notices">
+            <div class="feature-num">04</div>
+            <div class="feature-icon coral">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </div>
+            <h3>Announcements</h3>
+            <p>Display official notices, urgent updates, and important campus messages with priority tags.</p>
+            <span class="feature-link">Explain module →</span>
+          </article>
+
+          <article class="feature-card tilt-card spotlight-card reveal-up delay-2" data-feature="dashboards">
+            <div class="feature-num">05</div>
+            <div class="feature-icon cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            </div>
+            <h3>Role-Based Dashboards</h3>
+            <p>Separate, focused views tailored specifically for students, faculty, and administrators.</p>
+            <span class="feature-link">Explain module →</span>
+          </article>
+
+          <article class="feature-card tilt-card spotlight-card reveal-up delay-3" data-feature="info">
+            <div class="feature-num">06</div>
+            <div class="feature-icon amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </div>
+            <h3>Event Information</h3>
+            <p>Clearly show event date, time, venue, seat availability, and complete description.</p>
+            <span class="feature-link">Explain module →</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 04: TECH STACK & ANIMATED WORKFLOW (Slide 05 / 06)
+    ========================================================== -->
+    <section id="tech" class="section" data-slide="6" data-title="04 | Technology Stack & Workflow">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="slide-meta">
+            <span class="section-num">04</span>
+            <span class="meta-sep">|</span>
+            <span class="meta-label">Technology Stack &amp; Workflow</span>
+            <span class="slide-count">05 / 06</span>
+          </div>
+          <h2>Beginner-friendly Java full-stack architecture.</h2>
+          <p>Clean, industry-standard tools chosen for easy learning, smooth teamwork, and future scalability.</p>
+        </div>
+
+        <!-- 3 Stack Category Cards -->
+        <div class="stack-grid">
+          <article class="stack-card spotlight-card reveal-up delay-1">
+            <div class="stack-head">
+              <span class="tag-pill cyan">FRONTEND</span>
+              <span class="stack-badge">Client Layer</span>
+            </div>
+            <h3>User Interface</h3>
+            <ul class="stack-list">
+              <li><span class="tech-dot html">HTML</span><strong>HTML5</strong> — Page structure</li>
+              <li><span class="tech-dot css">CSS</span><strong>CSS3</strong> — Styling, layout &amp; animations</li>
+              <li><span class="tech-dot js">JS</span><strong>JavaScript</strong> — Dynamic interactions</li>
+              <li><span class="tech-dot bs">BS</span><strong>Bootstrap</strong> — Responsive grid &amp; design</li>
+            </ul>
+          </article>
+
+          <article class="stack-card spotlight-card reveal-up delay-2">
+            <div class="stack-head">
+              <span class="tag-pill violet">BACKEND &amp; DATABASE</span>
+              <span class="stack-badge">Server Layer</span>
+            </div>
+            <h3>Logic &amp; Data</h3>
+            <ul class="stack-list">
+              <li><span class="tech-dot java">JV</span><strong>Java</strong> — Core programming language</li>
+              <li><span class="tech-dot spring">SB</span><strong>Spring Boot</strong> — REST APIs &amp; security</li>
+              <li><span class="tech-dot mysql">SQL</span><strong>MySQL</strong> — Relational data storage</li>
+            </ul>
+          </article>
+
+          <article class="stack-card spotlight-card reveal-up delay-3">
+            <div class="stack-head">
+              <span class="tag-pill amber">DEVELOPMENT TOOLS</span>
+              <span class="stack-badge">Workflow</span>
+            </div>
+            <h3>Build &amp; Test</h3>
+            <ul class="stack-list">
+              <li><span class="tech-dot ide">IDE</span><strong>VS Code / Eclipse</strong> — Coding</li>
+              <li><span class="tech-dot git">GIT</span><strong>Git &amp; GitHub</strong> — Version control</li>
+              <li><span class="tech-dot pm">API</span><strong>Postman</strong> — API testing</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Animated Interactive Data Flow Simulator -->
+        <div class="workflow-box reveal-up">
+          <div class="workflow-head">
+            <div>
+              <span class="tag-pill emerald">INTERACTIVE WORKFLOW SIMULATOR</span>
+              <h3>How a request flows through CampusConnect</h3>
+            </div>
+            <div class="workflow-controls">
+              <select id="simActionSelect" aria-label="Select API flow to simulate">
+                <option value="get_events">GET /api/events — Browse Events</option>
+                <option value="register_event">POST /api/registrations — Register Student</option>
+                <option value="create_notice">POST /api/announcements — Publish Notice</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm ripple" id="runSimBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>Simulate Flow</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pipeline" id="pipeline">
+            <div class="pipe-node" data-step="0">
+              <div class="pipe-icon cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+              </div>
+              <strong>User</strong>
+              <small>Student / Faculty / Admin</small>
+            </div>
+
+            <div class="pipe-connector" data-conn="0"><span class="packet"></span></div>
+
+            <div class="pipe-node" data-step="1">
+              <div class="pipe-icon indigo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </div>
+              <strong>Web Interface</strong>
+              <small>HTML • CSS • JS • Bootstrap</small>
+            </div>
+
+            <div class="pipe-connector" data-conn="1"><span class="packet"></span></div>
+
+            <div class="pipe-node" data-step="2">
+              <div class="pipe-icon violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="6" rx="1"/><rect x="2" y="14" width="20" height="6" rx="1"/><circle cx="6" cy="7" r="1"/><circle cx="6" cy="17" r="1"/></svg>
+              </div>
+              <strong>Spring Boot API</strong>
+              <small>Java REST Controllers</small>
+            </div>
+
+            <div class="pipe-connector" data-conn="2"><span class="packet"></span></div>
+
+            <div class="pipe-node" data-step="3">
+              <div class="pipe-icon emerald">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <strong>MySQL Database</strong>
+              <small>Events • Users • Notices</small>
+            </div>
+          </div>
+
+          <div class="sim-console">
+            <div class="sim-console-head">
+              <span class="sim-status" id="simStatus">Ready — Click “Simulate Flow” to animate live request</span>
+              <span class="sim-note">Frontend-only simulation (ready for Spring Boot API)</span>
+            </div>
+            <pre id="simPayload">{
+  "status": "IDLE",
+  "hint": "Select an action above and click Simulate Flow to visually explain User → UI → Spring Boot API → MySQL to your client."
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 05: EXPECTED OUTCOME (Slide 06 / 06)
+    ========================================================== -->
+    <section id="outcome" class="section" data-slide="7" data-title="05 | Expected Outcome">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="slide-meta">
+            <span class="section-num">05</span>
+            <span class="meta-sep">|</span>
+            <span class="meta-label">Expected Outcome</span>
+            <span class="slide-count">06 / 06</span>
+          </div>
+          <h2>A more connected and organised campus experience.</h2>
+          <p>Four measurable improvements CampusConnect delivers from day one — plus a clear roadmap for future versions.</p>
+        </div>
+
+        <div class="outcomes-grid">
+          <article class="outcome-card tilt-card spotlight-card reveal-up delay-1">
+            <span class="outcome-num">01</span>
+            <h3>Centralised Updates</h3>
+            <p>Students can find all event details and official notices in one reliable, searchable place.</p>
+            <div class="outcome-meter"><span style="--fill: 95%"></span></div>
+          </article>
+
+          <article class="outcome-card tilt-card spotlight-card reveal-up delay-2">
+            <span class="outcome-num">02</span>
+            <h3>Simpler Registration</h3>
+            <p>Online event registration replaces paper sheets and reduces manual coordination time.</p>
+            <div class="outcome-meter"><span style="--fill: 92%"></span></div>
+          </article>
+
+          <article class="outcome-card tilt-card spotlight-card reveal-up delay-3">
+            <span class="outcome-num">03</span>
+            <h3>Better Communication</h3>
+            <p>Faculty and administrators can share important updates efficiently with the right audience.</p>
+            <div class="outcome-meter"><span style="--fill: 90%"></span></div>
+          </article>
+
+          <article class="outcome-card tilt-card spotlight-card reveal-up delay-4">
+            <span class="outcome-num">04</span>
+            <h3>Expandable Platform</h3>
+            <p>Future versions can seamlessly include automated reminders, QR attendance, and reports.</p>
+            <div class="outcome-meter"><span style="--fill: 88%"></span></div>
+          </article>
+        </div>
+
+        <!-- Future Roadmap Strip -->
+        <div class="roadmap-strip reveal-up">
+          <div class="roadmap-label">FUTURE EXPANSION ROADMAP</div>
+          <div class="roadmap-track">
+            <div class="roadmap-step done">
+              <span class="rm-dot"></span>
+              <strong>v1.0 — Core Platform</strong>
+              <small>Events, Registration &amp; Notices</small>
+            </div>
+            <div class="roadmap-step">
+              <span class="rm-dot"></span>
+              <strong>v2.0 — Smart Reminders</strong>
+              <small>Email &amp; Push Notifications</small>
+            </div>
+            <div class="roadmap-step">
+              <span class="rm-dot"></span>
+              <strong>v3.0 — QR Attendance</strong>
+              <small>Digital Pass Check-In Scanner</small>
+            </div>
+            <div class="roadmap-step">
+              <span class="rm-dot"></span>
+              <strong>v4.0 — Reports &amp; Analytics</strong>
+              <small>PDF Certificates &amp; Insights</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         THANK YOU / CLIENT WRAP-UP
+    ========================================================== -->
+    <section id="thanks" class="section thanks-section" data-slide="8" data-title="Thank You & Q&A">
+      <div class="container">
+        <div class="thanks-banner spotlight-card reveal-scale">
+          <span class="eyebrow-pill light-pill">
+            <span class="pulse-dot"></span>
+            <span>PRESENTATION COMPLETE • QUESTIONS WELCOME</span>
+          </span>
+          <h2>THANK YOU</h2>
+          <p class="thanks-sub">
+            <strong>CampusConnect</strong> &nbsp;|&nbsp; Smart College Event Management &amp; Announcement System
+          </p>
+          <p class="thanks-note">Ready to connect this interactive frontend to a Java Spring Boot + MySQL backend anytime.</p>
+          <div class="thanks-actions">
+            <button type="button" class="btn btn-primary btn-lg ripple" id="replayPitchBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>Replay Guided Pitch</span>
+            </button>
+            <a href="#demo" class="btn btn-glass btn-lg ripple">Explore Live Demo Again</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>CampusConnect</strong> — Complete Multi-Page Animated Frontend</span>
+      <span>
+        <a href="login.html">Login</a> ·
+        <a href="register.html">Register</a> ·
+        <a href="events.html">Events</a> ·
+        <a href="announcements.html">Notices</a> ·
+        <a href="student-dashboard.html">Student</a> ·
+        <a href="faculty-dashboard.html">Faculty</a> ·
+        <a href="admin-dashboard.html">Admin</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING PRESENTER MODE DOCK (For Explaining to Client)
+  ========================================================== -->
+  <div class="presenter-dock" id="presenterDock" aria-hidden="true">
+    <div class="dock-left">
+      <span class="dock-badge">PITCH MODE</span>
+      <span class="dock-slide-num" id="dockSlideNum">1 / 8</span>
+      <strong class="dock-title" id="dockTitle">CampusConnect Introduction</strong>
+    </div>
+    <div class="dock-controls">
+      <button type="button" class="dock-btn" id="dockPrevBtn" title="Previous Section (←)">← Prev</button>
+      <button type="button" class="dock-btn" id="dockNextBtn" title="Next Section (→)">Next →</button>
+      <button type="button" class="dock-btn accent" id="dockNotesBtn" title="Toggle Client Talking Points">💡 Pitch Notes</button>
+      <button type="button" class="dock-btn close" id="dockCloseBtn" title="Exit Presenter Mode">✕</button>
+    </div>
+  </div>
+
+  <!-- Speaker / Client Explanation Notes Card -->
+  <aside class="pitch-notes-card" id="pitchNotesCard" aria-hidden="true">
+    <div class="pitch-notes-head">
+      <div>
+        <span class="tag-pill amber">HOW TO EXPLAIN TO CLIENT</span>
+        <h4 id="pitchNotesHeading">Introduction</h4>
+      </div>
+      <button type="button" class="icon-close" id="closePitchNotesBtn" aria-label="Close Pitch Notes">✕</button>
+    </div>
+    <ul id="pitchNotesList"></ul>
+    <p class="pitch-tip" id="pitchNotesTip"></p>
+  </aside>
+
+  <!-- =========================================================
+       MODAL: LOGIN / REGISTER DEMO
+  ========================================================== -->
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="modal-box auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <button type="button" class="modal-close" data-close-modal="authModal" aria-label="Close modal">✕</button>
+      <div class="modal-head">
+        <span class="tag-pill indigo">INTERACTIVE AUTH DEMO</span>
+        <h3 id="authModalTitle">Welcome to CampusConnect</h3>
+        <p>Sign in with any role to jump straight into its live dashboard.</p>
+      </div>
+
+      <div class="auth-mode-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Login</button>
+        <button type="button" class="auth-tab" data-auth-mode="signup">Create Account</button>
+      </div>
+
+      <div class="auth-role-chips" id="authRoleChips">
+        <button type="button" class="auth-role-chip active" data-auth-role="student">🎓 Student</button>
+        <button type="button" class="auth-role-chip" data-auth-role="faculty">🧑‍🏫 Faculty</button>
+        <button type="button" class="auth-role-chip" data-auth-role="admin">🛡️ Admin</button>
+      </div>
+
+      <form id="authForm" class="clean-form">
+        <div class="form-group signup-only hidden" id="signupNameGroup">
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" placeholder="e.g. Karthik Raja" />
+        </div>
+        <div class="form-group">
+          <label for="authEmail">College Email</label>
+          <input type="email" id="authEmail" required value="dhanush@campusconnect.edu" />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" required value="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block ripple" id="authSubmitBtn">
+          <span>Enter Student Dashboard</span>
+        </button>
+      </form>
+      <p class="auth-disclaimer">Demo mode — no real backend required. Credentials auto-fill when switching roles.</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: EVENT DETAILS & DIGITAL PASS
+  ========================================================== -->
+  <div class="modal-backdrop" id="eventModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" id="eventModalContent">
+      <!-- Dynamic content injected by app.js -->
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: GENERIC INFO (Feature Explanation / Registrants)
+  ========================================================== -->
+  <div class="modal-backdrop" id="infoModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" id="infoModalContent">
+      <!-- Dynamic content injected by app.js -->
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

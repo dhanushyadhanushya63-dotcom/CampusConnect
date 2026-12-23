@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — CampusConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body class="mp-body" data-page="login">
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="bg-stage" aria-hidden="true">
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Shared Top Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo" data-brand-logo></span>
+        <span class="brand-text">
+          <strong>Campus<span>Connect</span></strong>
+          <small>Smart Campus Portal</small>
+        </span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="announcements.html">Announcements</a>
+        <a href="student-dashboard.html">Dashboards</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="register.html" class="btn btn-primary btn-sm ripple">Create Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container auth-page-wrap">
+    <!-- Left Animated Showcase -->
+    <section class="auth-showcase reveal-up revealed">
+      <span class="tag-pill cyan">SECURE ROLE-BASED ACCESS</span>
+      <h1>Welcome back to <span class="gradient-text">CampusConnect</span></h1>
+      <p>Sign in once to access upcoming college events, instant digital registration passes, and official campus announcements tailored to your role.</p>
+
+      <div class="auth-perk-list">
+        <div class="auth-perk tilt-card spotlight-card">
+          <div class="perk-icon">🎓</div>
+          <div>
+            <strong>Student Dashboard</strong>
+            <small>Browse events, register in 1 click, and view QR Event Passes.</small>
+          </div>
+        </div>
+        <div class="auth-perk tilt-card spotlight-card">
+          <div class="perk-icon">🧑‍🏫</div>
+          <div>
+            <strong>Faculty Dashboard</strong>
+            <small>Create, edit, and manage events with live registrant tracking.</small>
+          </div>
+        </div>
+        <div class="auth-perk tilt-card spotlight-card">
+          <div class="perk-icon">🛡️</div>
+          <div>
+            <strong>Administrator Dashboard</strong>
+            <small>Manage users, broadcast urgent notices, and monitor activity.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-mini-stats">
+        <div><strong>1,250+</strong><span>Students</span></div>
+        <div><strong>48+</strong><span>Annual Events</span></div>
+        <div><strong>99.9%</strong><span>Uptime Target</span></div>
+      </div>
+    </section>
+
+    <!-- Right Animated Login Form -->
+    <section class="auth-card spotlight-card reveal-scale revealed">
+      <span class="tag-pill indigo">LOGIN PORTAL</span>
+      <h2>Sign In</h2>
+      <p class="auth-card-sub">Select your role and sign in to jump straight to your dashboard.</p>
+
+      <div class="auth-role-chips" id="loginRoleChips">
+        <button type="button" class="auth-role-chip active" data-login-role="student">🎓 Student</button>
+        <button type="button" class="auth-role-chip" data-login-role="faculty">🧑‍🏫 Faculty</button>
+        <button type="button" class="auth-role-chip" data-login-role="admin">🛡️ Admin</button>
+      </div>
+
+      <div class="demo-creds-box">
+        <small>Quick 1-click demo autofill (for client presentation):</small>
+        <button type="button" class="cred-chip" data-autofill="student">Fill Student</button>
+        <button type="button" class="cred-chip" data-autofill="faculty">Fill Faculty</button>
+        <button type="button" class="cred-chip" data-autofill="admin">Fill Admin</button>
+      </div>
+
+      <form id="loginPageForm" class="clean-form">
+        <div class="form-group">
+          <label for="loginEmail">College Email</label>
+          <input type="email" id="loginEmail" required value="dhanush@campusconnect.edu" placeholder="you@campusconnect.edu" />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="pw-field-wrap">
+            <input type="password" id="loginPassword" required value="Campus@2027" placeholder="Enter your password" />
+            <button type="button" class="pw-toggle" data-toggle-pw="loginPassword" aria-label="Show password">👁️</button>
+          </div>
+        </div>
+
+        <div class="auth-row-between">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" checked />
+            <span>Remember me</span>
+          </label>
+          <a href="#" id="forgotPwLink" style="color:var(--cyan);font-weight:600;">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block ripple" id="loginSubmitBtn">
+          <span>Sign In to Student Dashboard</span>
+        </button>
+      </form>
+
+      <p class="auth-switch-link">
+        New to CampusConnect? <a href="register.html">Create an account →</a>
+      </p>
+      <p class="auth-disclaimer">Demo authentication — redirects to the real separate dashboard page.</p>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="store.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

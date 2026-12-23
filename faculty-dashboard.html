@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faculty Dashboard — CampusConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body class="mp-body" data-page="faculty-dashboard">
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="bg-stage" aria-hidden="true">
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="dash-layout">
+    <aside class="dash-sidebar" id="dashSidebar">
+      <a href="index.html" class="sidebar-brand">
+        <span class="brand-logo" data-brand-logo></span>
+        <span class="brand-text">
+          <strong>Campus<span>Connect</span></strong>
+          <small>Faculty Portal</small>
+        </span>
+      </a>
+
+      <span class="sidebar-role-badge faculty">🧑‍🏫 Faculty Role</span>
+
+      <div class="sidebar-nav-label">Event Management</div>
+      <nav class="sidebar-nav">
+        <button type="button" class="side-link active" data-dash-tab="overview"><span class="nav-ico">📊</span> Overview</button>
+        <button type="button" class="side-link" data-dash-tab="create"><span class="nav-ico">➕</span> <span id="fdCreateNavLabel">Create Event</span></button>
+        <button type="button" class="side-link" data-dash-tab="manage"><span class="nav-ico">📋</span> Manage Events</button>
+        <button type="button" class="side-link" data-dash-tab="notices"><span class="nav-ico">📢</span> Announcements</button>
+      </nav>
+
+      <div class="sidebar-nav-label">Explore Pages</div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="side-link"><span class="nav-ico">🏠</span> Home / Pitch</a>
+        <a href="events.html" class="side-link"><span class="nav-ico">🌐</span> Public Events</a>
+        <a href="student-dashboard.html" class="side-link"><span class="nav-ico">🎓</span> Student View</a>
+        <a href="admin-dashboard.html" class="side-link"><span class="nav-ico">🛡️</span> Admin View</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <span class="session-avatar" id="fdSideAvatar">MS</span>
+          <div class="session-info">
+            <strong id="fdSideName">Dr. Meenakshi S</strong>
+            <small id="fdSideSub">Assoc. Prof • CSE</small>
+          </div>
+        </div>
+        <button type="button" class="btn btn-glass btn-sm btn-block" id="logoutBtn">Logout →</button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button type="button" class="icon-btn dash-menu-btn" id="dashMenuBtn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <h1 id="dashPageHeading">Faculty Overview</h1>
+        </div>
+        <div class="dash-topbar-actions">
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm ripple" data-open-tab="create">+ Create Event</button>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <!-- TAB: OVERVIEW -->
+        <section class="dash-tab-panel active" id="tab-overview">
+          <div class="welcome-banner">
+            <div>
+              <span class="tag-pill violet">FACULTY DASHBOARD</span>
+              <h2>Hello, <span id="fdWelcomeName">Dr. Meenakshi S</span>!</h2>
+              <p>Create or edit college events, track student registrations in real time, and share event details effortlessly.</p>
+            </div>
+            <button type="button" class="btn btn-primary ripple" data-open-tab="create">+ Add New Event</button>
+          </div>
+
+          <div class="kpi-grid-4">
+            <div class="kpi-card spotlight-card">
+              <div class="kpi-card-top"><span class="kpi-label">Active Events</span><span class="kpi-ico">📅</span></div>
+              <strong class="kpi-big" id="fdKpiEvents">0</strong>
+              <span class="kpi-trend up">Synced live</span>
+            </div>
+            <div class="kpi-card spotlight-card">
+              <div class="kpi-card-top"><span class="kpi-label">Total Registrations</span><span class="kpi-ico">👥</span></div>
+              <strong class="kpi-big" id="fdKpiRegs">0</strong>
+              <span class="kpi-trend up">Across all events</span>
+            </div>
+            <div class="kpi-card spotlight-card">
+              <div class="kpi-card-top"><span class="kpi-label">Avg. Fill Rate</span><span class="kpi-ico">📈</span></div>
+              <strong class="kpi-big" id="fdKpiFill">0%</strong>
+              <span class="kpi-trend cyan">Capacity used</span>
+            </div>
+            <div class="kpi-card spotlight-card">
+              <div class="kpi-card-top"><span class="kpi-label">Available Seats</span><span class="kpi-ico">💺</span></div>
+              <strong class="kpi-big" id="fdKpiSeatsLeft">0</strong>
+              <span class="kpi-trend up">Open slots</span>
+            </div>
+          </div>
+
+          <div class="dash-grid-2">
+            <div class="dash-box">
+              <div class="dash-box-head">
+                <h3>Registrations by Category</h3>
+                <span class="tag-pill cyan">LIVE CHART</span>
+              </div>
+              <div class="bar-chart" id="fdBarChart"></div>
+            </div>
+            <div class="dash-box">
+              <div class="dash-box-head">
+                <h3>Recent Activity</h3>
+                <span class="tag-pill emerald">REAL-TIME</span>
+              </div>
+              <div class="activity-list" id="fdActivityList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: CREATE / EDIT EVENT -->
+        <section class="dash-tab-panel" id="tab-create">
+          <div class="dash-box" style="max-width:760px;">
+            <div class="dash-box-head">
+              <div>
+                <h3 id="fdFormHeading">+ Create New College Event</h3>
+                <p class="panel-sub">Published events immediately appear on <strong>events.html</strong> and <strong>Student Dashboard</strong>.</p>
+              </div>
+              <button type="button" class="btn btn-glass btn-sm hidden" id="fdCancelEditBtn">Cancel Edit</button>
+            </div>
+            <form id="fdEventForm" class="clean-form">
+              <input type="hidden" id="fdEditEventId" value="" />
+              <div class="form-group">
+                <label for="fdTitle">Event Title</label>
+                <input type="text" id="fdTitle" required placeholder="e.g. Cloud & DevOps Bootcamp 2027" />
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="fdCategory">Category</label>
+                  <select id="fdCategory">
+                    <option value="Tech">Tech</option>
+                    <option value="Workshop">Workshop</option>
+                    <option value="Cultural">Cultural</option>
+                    <option value="Sports">Sports</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="fdCapacity">Max Seats</label>
+                  <input type="number" id="fdCapacity" min="10" max="1000" value="80" required />
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="fdDate">Date</label>
+                  <input type="date" id="fdDate" required />
+                </div>
+                <div class="form-group">
+                  <label for="fdTime">Time</label>
+                  <input type="text" id="fdTime" value="10:00 AM" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="fdVenue">Venue</label>
+                <input type="text" id="fdVenue" required placeholder="e.g. Seminar Hall B" />
+              </div>
+              <div class="form-group">
+                <label for="fdDesc">Description</label>
+                <textarea id="fdDesc" rows="3" required placeholder="Share agenda, prerequisites, certificates, and highlights..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg ripple" id="fdSubmitEventBtn">
+                <span>Publish Event to Campus</span>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- TAB: MANAGE EVENTS -->
+        <section class="dash-tab-panel" id="tab-manage">
+          <div class="dash-box">
+            <div class="dash-box-head">
+              <div>
+                <h3>Manage Events &amp; Registrations</h3>
+                <p class="panel-sub">Edit details, inspect student lists, export CSV, copy share info, or delete events.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-open-tab="create">+ Add Event</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Event Details</th>
+                    <th>Schedule</th>
+                    <th>Seats</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="fdEventsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: ANNOUNCEMENTS -->
+        <section class="dash-tab-panel" id="tab-notices">
+          <div class="dash-box">
+            <div class="dash-box-head">
+              <h3>Campus Announcements</h3>
+              <a href="announcements.html" class="text-action-btn">Open full board →</a>
+            </div>
+            <div class="notice-board-grid" id="fdNoticesGrid" style="margin-bottom:0;"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Info / Registrants Modal -->
+  <div class="modal-backdrop" id="infoModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" id="infoModalContent"></div>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="store.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

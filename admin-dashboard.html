@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — CampusConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body class="mp-body" data-page="admin-dashboard">
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="bg-stage" aria-hidden="true">
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="dash-layout">
+    <aside class="dash-sidebar" id="dashSidebar">
+      <a href="index.html" class="sidebar-brand">
+        <span class="brand-logo" data-brand-logo></span>
+        <span class="brand-text">
+          <strong>Campus<span>Connect</span></strong>
+          <small>Admin Control</small>
+        </span>
+      </a>
+
+      <span class="sidebar-role-badge admin">🛡️ Admin Role</span>
+
+      <div class="sidebar-nav-label">Administration</div>
+      <nav class="sidebar-nav">
+        <button type="button" class="side-link active" data-dash-tab="overview"><span class="nav-ico">📊</span> Overview</button>
+        <button type="button" class="side-link" data-dash-tab="users"><span class="nav-ico">👥</span> Manage Users</button>
+        <button type="button" class="side-link" data-dash-tab="events"><span class="nav-ico">📅</span> Manage Events</button>
+        <button type="button" class="side-link" data-dash-tab="notices"><span class="nav-ico">📢</span> Announcements</button>
+        <button type="button" class="side-link" data-dash-tab="activity"><span class="nav-ico">🕒</span> Activity Log</button>
+      </nav>
+
+      <div class="sidebar-nav-label">Explore Pages</div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="side-link"><span class="nav-ico">🏠</span> Home / Pitch</a>
+        <a href="events.html" class="side-link"><span class="nav-ico">🌐</span> All Events</a>
+        <a href="announcements.html" class="side-link"><span class="nav-ico">📰</span> Notice Board</a>
+        <a href="student-dashboard.html" class="side-link"><span class="nav-ico">🎓</span> Student View</a>
+        <a href="faculty-dashboard.html" class="side-link"><span class="nav-ico">🧑‍🏫</span> Faculty View</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <span class="session-avatar" id="adSideAvatar">AR</span>
+          <div class="session-info">
+            <strong id="adSideName">Arvind Raj</strong>
+            <small id="adSideSub">Campus Admin</small>
+          </div>
+        </div>
+        <button type="button" class="btn btn-glass btn-sm btn-block" id="logoutBtn">Logout →</button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button type="button" class="icon-btn dash-menu-btn" id="dashMenuBtn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <h1 id="dashPageHeading">Admin Overview</h1>
+        </div>
+        <div class="dash-topbar-actions">
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button type="button" class="btn btn-glass btn-sm" id="adResetDemoBtn">Reset Demo</button>
+          <button type="button" class="btn btn-primary btn-sm ripple" data-open-tab="notices">📢 Publish Notice</button>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <!-- TAB: OVERVIEW -->
+        <section class="dash-tab-panel active" id="tab-overview">
+          <div class="welcome-banner">
+            <div>
+              <span class="tag-pill amber">ADMINISTRATOR CONSOLE</span>
+              <h2>Platform Control Center</h2>
+              <p>Monitor live activity, manage student &amp; faculty accounts, oversee events, and broadcast campus announcements.</p>
+            </div>
+            <button type="button" class="btn btn-primary ripple" data-open-tab="notices">Broadcast Announcement →</button>
+          </div>
+
+          <div class="kpi-grid-4">
+            <div class="kpi-card spotlight-card">
+              <div class="kpi-card-top"><span class="kpi-label">Total Accounts</span><span class="kpi-ico">👥</span></div>
+              <strong class="kpi-big" id="adKpiUsers">0</strong>
+              <span class="kpi-trend up">Students &amp; Faculty</span>
+            </div>
+            <div class="kpi-card spotlight-card">
+              <div class="kpi-card-top"><span class="kpi-label">Live Events</span><span class="kpi-ico">📅</span></div>
+              <strong class="kpi-big" id="adKpiEvents">0</strong>
+              <span class="kpi-trend cyan">Active campus-wide</span>
+            </div>
+            <div class="kpi-card spotlight-card">
+              <div class="kpi-card-top"><span class="kpi-label">Announcements</span><span class="kpi-ico">📢</span></div>
+              <strong class="kpi-big" id="adKpiNotices">0</strong>
+              <span class="kpi-trend up">Published notices</span>
+            </div>
+            <div class="kpi-card spotlight-card">
+              <div class="kpi-card-top"><span class="kpi-label">Platform Health</span><span class="kpi-ico">🛡️</span></div>
+              <strong class="kpi-big text-emerald">99.9%</strong>
+              <span class="kpi-trend up">All modules online</span>
+            </div>
+          </div>
+
+          <div class="dash-grid-equal">
+            <div class="dash-box">
+              <div class="dash-box-head">
+                <h3>Registrations by Category</h3>
+                <span class="tag-pill cyan">ANALYTICS</span>
+              </div>
+              <div class="bar-chart" id="adBarChart"></div>
+            </div>
+            <div class="dash-box">
+              <div class="dash-box-head">
+                <h3>Account Status Breakdown</h3>
+                <span class="tag-pill emerald">LIVE</span>
+              </div>
+              <div class="donut-wrap" id="adDonutChart"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: MANAGE USERS -->
+        <section class="dash-tab-panel" id="tab-users">
+          <div class="dash-box">
+            <div class="panel-toolbar">
+              <div>
+                <h3>User Account Management</h3>
+                <p class="panel-sub">Click a user's status pill to toggle between <strong>Active</strong> and <strong>Suspended</strong>.</p>
+              </div>
+              <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="adUserSearch" placeholder="Search users..." />
+                </div>
+                <select id="adRoleFilter" style="padding:0.45rem 0.75rem;border-radius:10px;border:1px solid var(--border);background:var(--bg-input);">
+                  <option value="All">All Roles</option>
+                  <option value="Student">Students</option>
+                  <option value="Faculty">Faculty</option>
+                  <option value="Admin">Admins</option>
+                </select>
+              </div>
+            </div>
+            <div class="user-list" id="adUsersList"></div>
+          </div>
+        </section>
+
+        <!-- TAB: MANAGE EVENTS -->
+        <section class="dash-tab-panel" id="tab-events">
+          <div class="dash-box">
+            <div class="dash-box-head">
+              <h3>All Campus Events</h3>
+              <a href="faculty-dashboard.html" class="btn btn-glass btn-sm">Open Faculty Creator →</a>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Organizer</th>
+                    <th>Schedule</th>
+                    <th>Registrations</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adEventsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: PUBLISH ANNOUNCEMENTS -->
+        <section class="dash-tab-panel" id="tab-notices">
+          <div class="dash-grid-equal">
+            <div class="dash-box">
+              <div class="dash-box-head">
+                <h3>📢 Publish New Announcement</h3>
+                <span class="tag-pill coral">INSTANT PUSH</span>
+              </div>
+              <form id="adNoticeForm" class="clean-form">
+                <div class="form-group">
+                  <label for="adNoticeTitle">Title</label>
+                  <input type="text" id="adNoticeTitle" required placeholder="e.g. Semester Review Dates Released" />
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="adNoticePriority">Priority</label>
+                    <select id="adNoticePriority">
+                      <option value="URGENT">Urgent</option>
+                      <option value="EVENT">Event</option>
+                      <option value="GENERAL">General</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="adNoticeAudience">Audience</label>
+                    <select id="adNoticeAudience">
+                      <option value="All Users">All Users</option>
+                      <option value="Students">Students Only</option>
+                      <option value="Faculty">Faculty Only</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="adNoticeBody">Message</label>
+                  <textarea id="adNoticeBody" rows="4" required placeholder="Write clear instructions, date, time, or venue..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg btn-block ripple">Broadcast to Campus</button>
+              </form>
+            </div>
+
+            <div class="dash-box">
+              <div class="dash-box-head">
+                <h3>Published Notices</h3>
+                <a href="announcements.html" class="text-action-btn">Public Board →</a>
+              </div>
+              <div class="announcements-feed" id="adNoticesList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: ACTIVITY LOG -->
+        <section class="dash-tab-panel" id="tab-activity">
+          <div class="dash-box">
+            <div class="dash-box-head">
+              <h3>Platform Activity Monitor</h3>
+              <span class="tag-pill emerald">LIVE AUDIT LOG</span>
+            </div>
+            <div class="activity-list" id="adActivityList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="infoModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" id="infoModalContent"></div>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="store.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — CampusConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body class="mp-body" data-page="register">
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="bg-stage" aria-hidden="true">
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Shared Top Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo" data-brand-logo></span>
+        <span class="brand-text">
+          <strong>Campus<span>Connect</span></strong>
+          <small>Smart Campus Portal</small>
+        </span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="announcements.html">Announcements</a>
+        <a href="student-dashboard.html">Dashboards</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="login.html" class="btn btn-glass btn-sm">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container auth-page-wrap">
+    <!-- Left Showcase -->
+    <section class="auth-showcase reveal-up revealed">
+      <span class="tag-pill emerald">JOIN YOUR CAMPUS IN 30 SECONDS</span>
+      <h1>Create your <span class="gradient-text">CampusConnect</span> account</h1>
+      <p>Never miss another hackathon, cultural fest, workshop, or urgent college announcement. Register once and unlock your personalized dashboard.</p>
+
+      <div class="auth-perk-list">
+        <div class="auth-perk tilt-card spotlight-card">
+          <div class="perk-icon">⚡</div>
+          <div>
+            <strong>Instant Digital Passes</strong>
+            <small>Get a QR-ready confirmation pass immediately after registering.</small>
+          </div>
+        </div>
+        <div class="auth-perk tilt-card spotlight-card">
+          <div class="perk-icon">🔔</div>
+          <div>
+            <strong>Priority College Notices</strong>
+            <small>Urgent exam schedules and venue updates stay right at the top.</small>
+          </div>
+        </div>
+        <div class="auth-perk tilt-card spotlight-card">
+          <div class="perk-icon">🔒</div>
+          <div>
+            <strong>Role-Specific Privacy</strong>
+            <small>Your account automatically routes to Student, Faculty, or Admin tools.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-mini-stats">
+        <div><strong>1-Click</strong><span>Event Sign-Up</span></div>
+        <div><strong>3 Roles</strong><span>Supported</span></div>
+        <div><strong>0 Paper</strong><span>Manual Forms</span></div>
+      </div>
+    </section>
+
+    <!-- Right Registration Form -->
+    <section class="auth-card spotlight-card reveal-scale revealed">
+      <span class="tag-pill violet">REGISTRATION PAGE</span>
+      <h2>Create Account</h2>
+      <p class="auth-card-sub">Fill in your college details below to get started.</p>
+
+      <div class="auth-role-chips" id="regRoleChips">
+        <button type="button" class="auth-role-chip active" data-reg-role="student">🎓 Student</button>
+        <button type="button" class="auth-role-chip" data-reg-role="faculty">🧑‍🏫 Faculty</button>
+        <button type="button" class="auth-role-chip" data-reg-role="admin">🛡️ Admin</button>
+      </div>
+
+      <form id="registerPageForm" class="clean-form">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" required placeholder="e.g. Karthik Raja" />
+          </div>
+          <div class="form-group">
+            <label for="regIdCode" id="regIdLabel">Register / Roll No.</label>
+            <input type="text" id="regIdCode" required placeholder="e.g. CC24CSE042" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">College Email</label>
+          <input type="email" id="regEmail" required placeholder="name@campusconnect.edu" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regDept">Department</label>
+            <select id="regDept">
+              <option value="Computer Science & Engineering">CSE</option>
+              <option value="Information Technology">IT</option>
+              <option value="AI & Data Science">AI &amp; DS</option>
+              <option value="Electronics & Communication">ECE</option>
+              <option value="Electrical & Electronics">EEE</option>
+              <option value="Mechanical Engineering">MECH</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="regYear" id="regYearLabel">Year / Semester</label>
+            <select id="regYear">
+              <option value="Semester 1">1st Year • Sem 1</option>
+              <option value="Semester 3">2nd Year • Sem 3</option>
+              <option value="Semester 5">3rd Year • Sem 5</option>
+              <option value="Semester 6" selected>3rd Year • Sem 6</option>
+              <option value="Semester 8">4th Year • Sem 8</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <div class="pw-field-wrap">
+              <input type="password" id="regPassword" required minlength="6" placeholder="Min. 6 characters" />
+              <button type="button" class="pw-toggle" data-toggle-pw="regPassword" aria-label="Show password">👁️</button>
+            </div>
+            <div class="pw-strength">
+              <div class="pw-strength-bar"><div class="pw-strength-fill" id="pwStrengthFill"></div></div>
+              <small id="pwStrengthText">Password strength: —</small>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regConfirm">Confirm Password</label>
+            <div class="pw-field-wrap">
+              <input type="password" id="regConfirm" required placeholder="Repeat password" />
+              <button type="button" class="pw-toggle" data-toggle-pw="regConfirm" aria-label="Show password">👁️</button>
+            </div>
+            <span class="field-error hidden" id="regPwError">Passwords do not match.</span>
+          </div>
+        </div>
+
+        <label class="checkbox-label" style="font-size:0.8rem;color:var(--text-muted);">
+          <input type="checkbox" required />
+          <span>I agree to receive campus event updates and official notices.</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block ripple" id="regSubmitBtn">
+          <span>Create Student Account</span>
+        </button>
+      </form>
+
+      <p class="auth-switch-link">
+        Already have an account? <a href="login.html">Sign in here →</a>
+      </p>
+      <p class="auth-disclaimer">New account is saved in your browser state and appears inside Admin Dashboard too!</p>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="store.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

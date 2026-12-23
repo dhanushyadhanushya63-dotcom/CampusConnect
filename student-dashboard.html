@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — CampusConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body class="mp-body" data-page="student-dashboard">
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="bg-stage" aria-hidden="true">
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="dash-layout">
+    <!-- Sidebar -->
+    <aside class="dash-sidebar" id="dashSidebar">
+      <a href="index.html" class="sidebar-brand">
+        <span class="brand-logo" data-brand-logo></span>
+        <span class="brand-text">
+          <strong>Campus<span>Connect</span></strong>
+          <small>Student Portal</small>
+        </span>
+      </a>
+
+      <span class="sidebar-role-badge student">🎓 Student Role</span>
+
+      <div class="sidebar-nav-label">Menu</div>
+      <nav class="sidebar-nav">
+        <button type="button" class="side-link active" data-dash-tab="overview"><span class="nav-ico">📊</span> Overview</button>
+        <button type="button" class="side-link" data-dash-tab="events"><span class="nav-ico">📅</span> Browse Events</button>
+        <button type="button" class="side-link" data-dash-tab="passes"><span class="nav-ico">🎟️</span> My Passes <span class="side-badge" id="sdPassBadge" style="background:var(--emerald);">0</span></button>
+        <button type="button" class="side-link" data-dash-tab="notices"><span class="nav-ico">📢</span> Announcements <span class="side-badge" id="sdUnreadBadge">0</span></button>
+        <button type="button" class="side-link" data-dash-tab="profile"><span class="nav-ico">👤</span> My Profile</button>
+      </nav>
+
+      <div class="sidebar-nav-label">Explore Pages</div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="side-link"><span class="nav-ico">🏠</span> Home / Pitch</a>
+        <a href="events.html" class="side-link"><span class="nav-ico">🌐</span> All Events Page</a>
+        <a href="announcements.html" class="side-link"><span class="nav-ico">📰</span> Notice Board</a>
+        <a href="faculty-dashboard.html" class="side-link"><span class="nav-ico">🧑‍🏫</span> Faculty View</a>
+        <a href="admin-dashboard.html" class="side-link"><span class="nav-ico">🛡️</span> Admin View</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <span class="session-avatar" id="sdSideAvatar">DK</span>
+          <div class="session-info">
+            <strong id="sdSideName">Dhanush Kumar</strong>
+            <small id="sdSideSub">B.Tech CSE • Sem 6</small>
+          </div>
+        </div>
+        <button type="button" class="btn btn-glass btn-sm btn-block" id="logoutBtn">Logout →</button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button type="button" class="icon-btn dash-menu-btn" id="dashMenuBtn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <h1 id="dashPageHeading">Student Overview</h1>
+        </div>
+        <div class="dash-topbar-actions">
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a href="events.html" class="btn btn-primary btn-sm ripple">Explore Events</a>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <!-- TAB: OVERVIEW -->
+        <section class="dash-tab-panel active" id="tab-overview">
+          <div class="welcome-banner">
+            <div>
+              <span class="tag-pill cyan">STUDENT DASHBOARD</span>
+              <h2>Welcome back, <span id="sdWelcomeName">Dhanush</span>! 👋</h2>
+              <p>Stay on top of upcoming events, digital passes, and official campus announcements.</p>
+            </div>
+            <button type="button" class="btn btn-primary ripple" data-open-tab="events">Browse Upcoming Events →</button>
+          </div>
+
+          <div class="kpi-grid-4">
+            <div class="kpi-card spotlight-card">
+              <div class="kpi-card-top"><span class="kpi-label">Registered Events</span><span class="kpi-ico">🎟️</span></div>
+              <strong class="kpi-big" id="sdKpiRegistered">0</strong>
+              <span class="kpi-trend up">Confirmed seats</span>
+            </div>
+            <div class="kpi-card spotlight-card">
+              <div class="kpi-card-top"><span class="kpi-label">Upcoming Events</span><span class="kpi-ico">📅</span></div>
+              <strong class="kpi-big" id="sdKpiTotal">0</strong>
+              <span class="kpi-trend cyan">Open to join</span>
+            </div>
+            <div class="kpi-card spotlight-card">
+              <div class="kpi-card-top"><span class="kpi-label">Unread Notices</span><span class="kpi-ico">🔔</span></div>
+              <strong class="kpi-big" id="sdKpiUnread">0</strong>
+              <span class="kpi-trend" style="color:var(--coral);">Needs attention</span>
+            </div>
+            <div class="kpi-card spotlight-card">
+              <div class="kpi-card-top"><span class="kpi-label">Campus Points</span><span class="kpi-ico">⭐</span></div>
+              <strong class="kpi-big" id="sdKpiPoints">0</strong>
+              <span class="kpi-trend up">+20 per event</span>
+            </div>
+          </div>
+
+          <div class="dash-grid-2">
+            <div class="dash-box">
+              <div class="dash-box-head">
+                <h3>Featured Upcoming Events</h3>
+                <button type="button" class="text-action-btn" data-open-tab="events">View all →</button>
+              </div>
+              <div class="events-card-grid" id="sdOverviewEvents"></div>
+            </div>
+
+            <div class="dash-box">
+              <div class="dash-box-head">
+                <h3>Latest Announcements</h3>
+                <button type="button" class="text-action-btn" id="sdQuickMarkRead">Mark read</button>
+              </div>
+              <div class="announcements-feed" id="sdOverviewNotices"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: BROWSE EVENTS -->
+        <section class="dash-tab-panel" id="tab-events">
+          <div class="dash-box">
+            <div class="panel-toolbar">
+              <div>
+                <h3>All Campus Events</h3>
+                <p class="panel-sub">Filter by category or search to register in one click.</p>
+              </div>
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="sdEventSearch" placeholder="Search events..." />
+              </div>
+            </div>
+            <div class="filter-pills" id="sdCategoryPills">
+              <button type="button" class="filter-pill active" data-cat="All">All</button>
+              <button type="button" class="filter-pill" data-cat="Tech">Tech</button>
+              <button type="button" class="filter-pill" data-cat="Workshop">Workshop</button>
+              <button type="button" class="filter-pill" data-cat="Cultural">Cultural</button>
+              <button type="button" class="filter-pill" data-cat="Sports">Sports</button>
+            </div>
+            <div class="events-card-grid" id="sdAllEventsGrid"></div>
+          </div>
+        </section>
+
+        <!-- TAB: MY PASSES -->
+        <section class="dash-tab-panel" id="tab-passes">
+          <div class="dash-box">
+            <div class="dash-box-head">
+              <div>
+                <h3>My Registered Event Passes</h3>
+                <p class="panel-sub">Show these digital QR passes during event check-in.</p>
+              </div>
+              <button type="button" class="btn btn-glass btn-sm" data-open-tab="events">+ Join More Events</button>
+            </div>
+            <div class="passes-grid" id="sdPassesGrid"></div>
+          </div>
+        </section>
+
+        <!-- TAB: ANNOUNCEMENTS -->
+        <section class="dash-tab-panel" id="tab-notices">
+          <div class="dash-box">
+            <div class="dash-box-head">
+              <h3>All College Announcements</h3>
+              <button type="button" class="btn btn-glass btn-sm" id="sdAllMarkReadBtn">Mark All Read</button>
+            </div>
+            <div class="notice-board-grid" id="sdFullNoticesGrid" style="margin-bottom:0;"></div>
+          </div>
+        </section>
+
+        <!-- TAB: PROFILE -->
+        <section class="dash-tab-panel" id="tab-profile">
+          <div class="dash-box">
+            <div class="profile-hero">
+              <span class="profile-av-lg" id="sdProfAv">DK</span>
+              <div>
+                <span class="tag-pill cyan">ACTIVE STUDENT</span>
+                <h2 style="margin:0.4rem 0 0.2rem;font-family:var(--font-display);" id="sdProfName">Dhanush Kumar</h2>
+                <p style="margin:0;color:var(--text-muted);" id="sdProfEmail">dhanush@campusconnect.edu</p>
+              </div>
+            </div>
+            <form id="sdProfileForm" class="clean-form" style="max-width:600px;">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="profNameInput">Full Name</label>
+                  <input type="text" id="profNameInput" required />
+                </div>
+                <div class="form-group">
+                  <label for="profRollInput">Register Number</label>
+                  <input type="text" id="profRollInput" />
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="profDeptInput">Department</label>
+                  <input type="text" id="profDeptInput" />
+                </div>
+                <div class="form-group">
+                  <label for="profSemInput">Semester</label>
+                  <input type="text" id="profSemInput" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary ripple" style="width:fit-content;">Save Profile Changes</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Event Details / Pass Modal -->
+  <div class="modal-backdrop" id="eventModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" id="eventModalContent"></div>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="store.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

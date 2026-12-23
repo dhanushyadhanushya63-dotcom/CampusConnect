@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Events — CampusConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body class="mp-body" data-page="events">
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="bg-stage" aria-hidden="true">
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo" data-brand-logo></span>
+        <span class="brand-text">
+          <strong>Campus<span>Connect</span></strong>
+          <small>Events Directory</small>
+        </span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="events.html" class="active">Events</a>
+        <a href="announcements.html">Announcements</a>
+        <a href="student-dashboard.html">Student</a>
+        <a href="faculty-dashboard.html">Faculty</a>
+        <a href="admin-dashboard.html">Admin</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="login.html" class="btn btn-glass btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm ripple">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero reveal-up revealed">
+      <span class="tag-pill cyan">ALL UPCOMING EVENTS</span>
+      <h1>Explore <span class="gradient-text">Campus Events</span></h1>
+      <p>Discover hackathons, workshops, cultural nights, and sports tournaments. Register in one click to receive your instant Digital Event Pass.</p>
+    </section>
+
+    <section class="catalog-toolbar">
+      <div class="filter-pills" id="catalogFilterPills" style="margin-bottom:0;">
+        <button type="button" class="filter-pill active" data-cat="All">All Events</button>
+        <button type="button" class="filter-pill" data-cat="Tech">Tech</button>
+        <button type="button" class="filter-pill" data-cat="Workshop">Workshop</button>
+        <button type="button" class="filter-pill" data-cat="Cultural">Cultural</button>
+        <button type="button" class="filter-pill" data-cat="Sports">Sports</button>
+        <button type="button" class="filter-pill" data-cat="Registered">My Registrations</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="catalogSearchInput" placeholder="Search event or venue..." />
+        </div>
+        <div class="view-toggle" id="catalogViewToggle">
+          <button type="button" class="active" data-view="grid">Grid</button>
+          <button type="button" data-view="list">List</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="panel-sub" id="catalogCountText" style="margin-bottom:1.1rem;"></p>
+
+    <section class="catalog-grid" id="catalogEventsGrid"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>CampusConnect</strong> — Events Directory</span>
+      <span><a href="index.html">← Back to Home</a> &nbsp;|&nbsp; <a href="student-dashboard.html">Go to Dashboard →</a></span>
+    </div>
+  </footer>
+
+  <!-- Event Details / Pass Modal -->
+  <div class="modal-backdrop" id="eventModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" id="eventModalContent"></div>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="store.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
