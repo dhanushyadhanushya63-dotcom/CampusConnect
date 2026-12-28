@@ -1,8 +1,8 @@
 package edu.campusconnect.controller;
 
 import edu.campusconnect.model.Announcement;
+import edu.campusconnect.repository.AnnouncementRepository;
 import jakarta.validation.Valid;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,15 +11,18 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/announcements")
 public class AnnouncementController {
-    private final JpaRepository<Announcement, Long> repo;
+    private final AnnouncementRepository repo;
 
-    public AnnouncementController(JpaRepository<Announcement, Long> repo) {
+    public AnnouncementController(AnnouncementRepository repo) {
         this.repo = repo;
     }
 
     @GetMapping
-    public List<Announcement> listAnnouncements() {
-        return repo.findAll();
+    public List<Announcement> listAnnouncements(@RequestParam(required = false) Announcement.Priority priority) {
+        if (priority != null) {
+            return repo.findByPriorityOrderByCreatedAtDesc(priority);
+        }
+        return repo.findAllByOrderByCreatedAtDesc();
     }
 
     @PostMapping
